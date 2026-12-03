@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>15-Min Sculpted Arms — Gym Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth accordion transition */
+    .cue-content {
+      transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+    /* Remove number input spinners for cleaner mobile entry */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-40 selection:bg-emerald-500/30">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">
+            15-Minute Sculpted Arms
+          </h1>
+          <p class="text-xs text-slate-400 font-medium">PowerBlock / Dumbbell Superset Routine • 3 Sets Each</p>
+        </div>
+        <button
+          id="openResetModalBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5"
+          aria-label="Reset workout"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+        <span class="text-slate-400">Overall Progress</span>
+        <span id="progressText" class="text-emerald-400 tabular-nums">0 / 15 sets (0%)</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+        <div
+          id="progressBar"
+          class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workout Container -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-6">
+
+    <!-- Workout Complete Banner (Hidden until 15/15) -->
+    <section
+      id="completeBanner"
+      class="hidden rounded-2xl bg-gradient-to-br from-emerald-950/90 to-slate-900 border border-emerald-500/40 p-5 shadow-lg shadow-emerald-950/50"
+    >
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 text-emerald-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h2 class="text-lg font-extrabold text-white">Workout Complete!</h2>
+          <p class="text-sm text-emerald-200/80 mt-0.5">
+            All 15 sets crushed. Great work—your saved weights are ready for next time.
+          </p>
+          <button
+            id="bannerResetBtn"
+            type="button"
+            class="mt-3.5 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition"
+          >
+            Reset for Next Workout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Workout Blocks Rendered Here -->
+    <div id="workoutBlocks" class="space-y-6"></div>
+
+  </main>
+
+  <!-- One-Tap Rest Prompt Toast (Appears when completing a set/round if Auto-Rest is off) -->
+  <div
+    id="restPromptToast"
+    class="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-2rem)] max-w-sm"
+  >
+    <div class="bg-slate-800/95 backdrop-blur-md border border-emerald-500/40 rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3">
+      <span class="text-xs font-semibold text-slate-200">Set done! Ready to rest?</span>
+      <div class="flex items-center gap-2">
+        <button
+          id="toastStartRestBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs transition"
+        >
+          Start 30s Rest
+        </button>
+        <button
+          id="toastDismissBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white"
+          aria-label="Dismiss"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Rest Timer Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 shadow-2xl">
+    <!-- Timer Visual Countdown Bar -->
+    <div class="w-full h-1 bg-slate-800">
+      <div
+        id="timerProgressBar"
+        class="h-full bg-emerald-400 transition-all duration-200"
+        style="width: 100%"
+      ></div>
+    </div>
+
+    <div class="max-w-lg mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Timer Display + Auto-rest & Mute Controls -->
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Rest Timer</span>
+            <span id="timerDisplay" class="text-2xl font-extrabold tabular-nums text-white leading-none mt-0.5">
+              0:30
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Mute Toggle -->
+            <button
+              id="muteToggleBtn"
+              type="button"
+              class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 border border-slate-700/70 transition"
+              title="Toggle timer chime"
+              aria-label="Toggle timer chime"
+            >
+              <!-- Speaker icon injected via JS -->
+            </button>
+
+            <!-- Auto-Rest Toggle -->
+            <button
+              id="autoRestToggleBtn"
+              type="button"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95"
+              title="Automatically start 30s rest when finishing a set or round"
+            >
+              Auto
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Action Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="timerAddBtn"
+            type="button"
+            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-bold text-xs border border-slate-700/80 transition"
+          >
+            +15s
+          </button>
+          <button
+            id="timerResetBtn"
+            type="button"
+            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-semibold text-xs border border-slate-700/80 transition"
+          >
+            Reset
+          </button>
+          <button
+            id="timerStartPauseBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs min-w-[74px] transition shadow-md shadow-emerald-500/20"
+          >
+            Start
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-2xl space-y-4">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Reset Workout?</h3>
+        <p class="text-sm text-slate-400 mt-1">
+          Clear your completed sets for a fresh session. You can keep your logged weights or clear everything.
+        </p>
+      </div>
+      <div class="space-y-2.5">
+        <button
+          id="confirmResetSetsBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition"
+        >
+          Clear Checkboxes (Keep Weights)
+        </button>
+        <button
+          id="confirmResetAllBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-400 border border-rose-500/30 font-bold text-sm transition"
+        >
+          Clear Checkboxes &amp; Weights
+        </button>
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-semibold text-sm transition"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WORKOUT DATA MODEL & INLINE SVG FORM DIAGRAMS
+    // =========================================================================
+    const STORAGE_KEY = 'sculpted_arms_workout_v1';
+    const TOTAL_SETS = 15;
+
+    const EXERCISE_DIAGRAMS = {
+      ex_1: `
+        <svg viewBox="0 0 320 140" class="w-full h-auto block" role="img" aria-label="Single-Arm Dumbbell Row form diagram">
+          <defs>
+            <marker id="arrowCyan1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+          </defs>
+          <!-- Floor & Bench -->
+          <line x1="20" y1="128" x2="300" y2="128" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+          <rect x="92" y="94" width="136" height="8" rx="3" fill="#475569" />
+          <line x1="106" y1="102" x2="106" y2="128" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+          <line x1="214" y1="102" x2="214" y2="128" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Lat Muscle Accent Highlight -->
+          <ellipse cx="166" cy="58" rx="18" ry="7" transform="rotate(-4 166 58)" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="1" stroke-dasharray="2 2" />
+
+          <!-- Athletic Silhouette (Tabletop on Bench) -->
+          <!-- Planted Leg (slightly behind hip) -->
+          <path d="M 118 62 L 88 94 L 74 126" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Bench Knee -->
+          <path d="M 118 62 L 122 92 L 96 92" fill="none" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Neutral Flat Spine / Torso -->
+          <line x1="118" y1="62" x2="196" y2="56" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
+          <!-- Head -->
+          <circle cx="216" cy="52" r="9" fill="#cbd5e1" />
+          <!-- Support Arm on Bench -->
+          <line x1="194" y1="58" x2="198" y2="93" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Working Arm (Start Position - Ghosted) -->
+          <line x1="186" y1="60" x2="182" y2="108" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 3" />
+          <rect x="172" y="106" width="20" height="7" rx="2" fill="#475569" stroke="#64748b" stroke-width="1" />
+
+          <!-- Working Arm (Pulled Up Position) -->
+          <path d="M 186 58 L 164 34 L 166 72" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="155" y="70" width="22" height="8" rx="2.5" fill="#e2e8f0" />
+          <rect x="153" y="68" width="5" height="12" rx="1.5" fill="#22d3ee" />
+          <rect x="174" y="68" width="5" height="12" rx="1.5" fill="#22d3ee" />
+
+          <!-- Motion Arrow -->
+          <path d="M 145 90 L 145 36" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowCyan1)" />
+
+          <!-- Labels -->
+          <text x="140" y="24" fill="#22d3ee" font-size="8.5" font-weight="700" text-anchor="middle">DRIVE ELBOW UP</text>
+          <text x="166" y="47" fill="#34d399" font-size="7.5" font-weight="700" text-anchor="middle">LAT</text>
+          <text x="64" y="114" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">FOOT BACK</text>
+          <text x="255" y="92" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">FLAT BACK</text>
+        </svg>
+      `,
+      ex_2a: `
+        <svg viewBox="0 0 320 140" class="w-full h-auto block" role="img" aria-label="Triple-Angle Curl Combo form diagram">
+          <defs>
+            <marker id="arrowCyan2a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+          </defs>
+          <!-- Panel Dividers -->
+          <line x1="107" y1="12" x2="107" y2="128" stroke="#1e293b" stroke-width="1.5" />
+          <line x1="213" y1="12" x2="213" y2="128" stroke="#1e293b" stroke-width="1.5" />
+
+          <!-- PANEL 1: HAMMER CURL -->
+          <text x="53" y="20" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">1. HAMMER</text>
+          <text x="53" y="30" fill="#94a3b8" font-size="7" font-weight="600" text-anchor="middle">Palms In</text>
+          <circle cx="53" cy="48" r="7" fill="#cbd5e1" />
+          <path d="M 38 62 L 68 62 L 64 108 L 42 108 Z" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Arms + Pinned Elbows -->
+          <path d="M 38 64 L 35 90 L 35 66" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 68 64 L 71 90 L 71 66" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="35" cy="90" r="3" fill="#10b981" />
+          <circle cx="71" cy="90" r="3" fill="#10b981" />
+          <!-- Vertical Neutral Dumbbells -->
+          <rect x="31" y="57" width="8" height="16" rx="2" fill="#22d3ee" />
+          <rect x="67" y="57" width="8" height="16" rx="2" fill="#22d3ee" />
+          <!-- Curl Arrows -->
+          <path d="M 22 92 Q 18 76 24 62" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+          <path d="M 84 92 Q 88 76 82 62" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+
+          <!-- PANEL 2: LATERAL CURL (45 deg) -->
+          <text x="160" y="20" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">2. LATERAL</text>
+          <text x="160" y="30" fill="#94a3b8" font-size="7" font-weight="600" text-anchor="middle">45° Outward</text>
+          <circle cx="160" cy="48" r="7" fill="#cbd5e1" />
+          <path d="M 145 62 L 175 62 L 171 108 L 149 108 Z" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Arms angled outward -->
+          <path d="M 145 64 L 142 90 L 124 72" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 175 64 L 178 90 L 196 72" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="142" cy="90" r="3" fill="#10b981" />
+          <circle cx="178" cy="90" r="3" fill="#10b981" />
+          <!-- Angled Dumbbells -->
+          <rect x="115" y="67" width="15" height="7" rx="2" transform="rotate(-40 122 70)" fill="#22d3ee" />
+          <rect x="190" y="67" width="15" height="7" rx="2" transform="rotate(40 197 70)" fill="#22d3ee" />
+          <!-- Curl Arrows -->
+          <path d="M 124 94 Q 116 84 118 76" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+          <path d="M 196 94 Q 204 84 202 76" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+
+          <!-- PANEL 3: STANDARD CURL -->
+          <text x="267" y="20" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">3. STANDARD</text>
+          <text x="267" y="30" fill="#94a3b8" font-size="7" font-weight="600" text-anchor="middle">Palms Up</text>
+          <circle cx="267" cy="48" r="7" fill="#cbd5e1" />
+          <path d="M 252 62 L 282 62 L 278 108 L 256 108 Z" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Arms curling straight up -->
+          <path d="M 252 64 L 249 90 L 249 66" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 282 64 L 285 90 L 285 66" fill="none" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="249" cy="90" r="3" fill="#10b981" />
+          <circle cx="285" cy="90" r="3" fill="#10b981" />
+          <!-- Horizontal Palms-Up Dumbbells -->
+          <rect x="241" y="61" width="16" height="7" rx="2" fill="#22d3ee" />
+          <rect x="277" y="61" width="16" height="7" rx="2" fill="#22d3ee" />
+          <!-- Curl Arrows -->
+          <path d="M 235 92 Q 231 76 237 64" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+          <path d="M 299 92 Q 303 76 297 64" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="2.5 2" marker-end="url(#arrowCyan2a)" />
+
+          <!-- Bottom Legend -->
+          <circle cx="114" cy="126" r="3" fill="#10b981" />
+          <text x="122" y="129" fill="#34d399" font-size="8" font-weight="600">Elbows pinned to sides (no swinging)</text>
+        </svg>
+      `,
+      ex_2b: `
+        <svg viewBox="0 0 320 140" class="w-full h-auto block" role="img" aria-label="Alternating Front Raise with Wrist Twist form diagram">
+          <defs>
+            <marker id="arrowCyan2b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+          </defs>
+          <!-- Floor -->
+          <line x1="40" y1="130" x2="280" y2="130" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Standing Figure (Side View) -->
+          <circle cx="108" cy="26" r="9" fill="#cbd5e1" />
+          <line x1="108" y1="38" x2="108" y2="84" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
+          <line x1="108" y1="84" x2="104" y2="128" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="108" y1="84" x2="114" y2="128" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round" />
+
+          <!-- Front Delt Accent Highlight -->
+          <circle cx="113" cy="45" r="9" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2 2" />
+
+          <!-- Ghosted Starting Arm -->
+          <line x1="110" y1="46" x2="114" y2="94" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 3" />
+          <rect x="108" y="93" width="13" height="6" rx="2" fill="#475569" />
+
+          <!-- Raised Straight Arm to Shoulder Height -->
+          <line x1="112" y1="45" x2="196" y2="45" stroke="#34d399" stroke-width="5" stroke-linecap="round" />
+          <!-- Dumbbell at Top -->
+          <rect x="195" y="38" width="8" height="14" rx="2" fill="#e2e8f0" />
+          <rect x="193" y="36" width="12" height="4" rx="1.5" fill="#22d3ee" />
+          <rect x="193" y="50" width="12" height="4" rx="1.5" fill="#22d3ee" />
+
+          <!-- Curved Lift Arc Arrow -->
+          <path d="M 126 95 Q 178 92 192 59" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowCyan2b)" />
+
+          <!-- Circular "Steering Wheel" Wrist-Twist Arrow -->
+          <path d="M 214 34 A 14 14 0 1 1 214 56" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrowCyan2b)" />
+
+          <!-- Labels -->
+          <text x="64" y="47" fill="#34d399" font-size="8" font-weight="700" text-anchor="middle">FRONT DELT</text>
+          <text x="155" y="34" fill="#e2e8f0" font-size="8" font-weight="700" text-anchor="middle">SHOULDER HEIGHT</text>
+          <text x="258" y="43" fill="#22d3ee" font-size="8.5" font-weight="700" text-anchor="middle">TWIST WRIST</text>
+          <text x="258" y="54" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">(Steering Wheel)</text>
+          <text x="64" y="30" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">RELAX TRAPS</text>
+        </svg>
+      `,
+      ex_3a: `
+        <svg viewBox="0 0 320 140" class="w-full h-auto block" role="img" aria-label="Bent-Over Tricep Kickback form diagram">
+          <defs>
+            <marker id="arrowCyan3a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+          </defs>
+          <!-- Floor -->
+          <line x1="35" y1="130" x2="285" y2="130" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Hinged Figure (Side View) -->
+          <!-- Legs (slight knee bend) -->
+          <path d="M 134 78 L 146 104 L 138 128" fill="none" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Flat Hinged Torso -->
+          <line x1="134" y1="78" x2="196" y2="48" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
+          <!-- Head -->
+          <circle cx="212" cy="40" r="8.5" fill="#cbd5e1" />
+
+          <!-- Tricep Highlight -->
+          <ellipse cx="166" cy="52" rx="14" ry="5.5" transform="rotate(-14 166 52)" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-width="1" stroke-dasharray="2 2" />
+
+          <!-- Upper Arm Locked Parallel to Torso -->
+          <line x1="190" y1="51" x2="152" y2="61" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round" />
+
+          <!-- Ghosted 90-Degree Start Forearm -->
+          <line x1="152" y1="61" x2="152" y2="98" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 3" />
+          <rect x="144" y="96" width="16" height="6" rx="2" fill="#475569" />
+
+          <!-- Extended Forearm (Kickback Squeeze) -->
+          <line x1="152" y1="61" x2="104" y2="54" stroke="#34d399" stroke-width="5" stroke-linecap="round" />
+          <rect x="93" y="48" width="12" height="10" rx="2" fill="#22d3ee" />
+
+          <!-- Curved Kickback Motion Arrow -->
+          <path d="M 142 96 Q 112 92 104 66" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowCyan3a)" />
+
+          <!-- Labels -->
+          <text x="166" y="34" fill="#34d399" font-size="8" font-weight="700" text-anchor="middle">LOCK UPPER ARM</text>
+          <text x="72" y="44" fill="#22d3ee" font-size="8" font-weight="700" text-anchor="middle">EXTEND &amp;</text>
+          <text x="72" y="54" fill="#22d3ee" font-size="8" font-weight="700" text-anchor="middle">SQUEEZE</text>
+          <text x="235" y="76" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">HINGE AT HIPS</text>
+          <text x="235" y="86" fill="#94a3b8" font-size="7.5" font-weight="600" text-anchor="middle">(FLAT BACK)</text>
+        </svg>
+      `,
+      ex_3b: `
+        <svg viewBox="0 0 320 140" class="w-full h-auto block" role="img" aria-label="Upright Row to Lateral Raise form diagram">
+          <defs>
+            <marker id="arrowCyan3b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+            </marker>
+          </defs>
+          <!-- Center Divider -->
+          <line x1="160" y1="12" x2="160" y2="128" stroke="#1e293b" stroke-width="1.5" />
+
+          <!-- PANEL 1: UPRIGHT ROW -->
+          <text x="80" y="20" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">1. UPRIGHT ROW</text>
+          <circle cx="80" cy="40" r="7.5" fill="#cbd5e1" />
+          <path d="M 64 54 L 96 54 L 92 106 L 68 106 Z" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Arms with High Elbows -->
+          <path d="M 64 56 L 42 52 L 66 68" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 96 56 L 118 52 L 94 68" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Dumbbells Pulled Up Close to Torso -->
+          <rect x="60" y="65" width="16" height="7" rx="2" fill="#22d3ee" />
+          <rect x="84" y="65" width="16" height="7" rx="2" fill="#22d3ee" />
+          <!-- Upward Elbow Arrows -->
+          <line x1="36" y1="74" x2="36" y2="48" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrowCyan3b)" />
+          <line x1="124" y1="74" x2="124" y2="48" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrowCyan3b)" />
+          <text x="80" y="124" fill="#22d3ee" font-size="7.5" font-weight="700" text-anchor="middle">LEAD WITH ELBOWS</text>
+
+          <!-- PANEL 2: LATERAL RAISE -->
+          <text x="240" y="20" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">2. LATERAL RAISE</text>
+          <circle cx="240" cy="40" r="7.5" fill="#cbd5e1" />
+          <path d="M 224 54 L 256 54 L 252 106 L 228 106 Z" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+          <!-- Arms Raised Out to Sides -->
+          <path d="M 224 56 L 184 58" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M 256 56 L 296 58" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Dumbbells at Shoulder Height -->
+          <rect x="176" y="53" width="10" height="10" rx="2" fill="#22d3ee" />
+          <rect x="294" y="53" width="10" height="10" rx="2" fill="#22d3ee" />
+          <!-- Curved Side-Lift Arrows -->
+          <path d="M 206 96 Q 186 90 182 68" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrowCyan3b)" />
+          <path d="M 274 96 Q 294 90 298 68" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arrowCyan3b)" />
+          <text x="240" y="124" fill="#34d399" font-size="7.5" font-weight="700" text-anchor="middle">SHOULDER HEIGHT • RELAX TRAPS</text>
+        </svg>
+      `,
+    };
+
+    const WORKOUT_BLOCKS = [
+      {
+        id: 'block_1',
+        type: 'standalone',
+        badge: 'Block 1 • Standalone',
+        title: 'Back & Lats',
+        equipment: 'Heavy Dumbbell + Bench',
+        restLabel: '30s rest between sets',
+        exercise: {
+          id: 'ex_1',
+          code: '1',
+          name: 'Single-Arm Dumbbell Row',
+          prescription: '3 sets × 10 reps / side • Near failure (1–3 RIR)',
+          cues:
+            'Place one knee and same-side hand on the bench in a flat tabletop position with your planted foot slightly behind your hip. Brace your core and drive your elbow toward the ceiling using your lats—not your arm or wrist. Pause at the top and lower slowly.',
+          sets: [
+            { id: 'b1_s1', label: 'Set 1', sublabel: '10 reps per side', triggersRest: true },
+            { id: 'b1_s2', label: 'Set 2', sublabel: '10 reps per side', triggersRest: true },
+            { id: 'b1_s3', label: 'Set 3', sublabel: '10 reps per side (most challenging)', triggersRest: true },
+          ],
+        },
+      },
+      {
+        id: 'block_2',
+        type: 'superset',
+        badge: 'Block 2 • Superset 1',
+        title: 'Biceps & Front Delts',
+        equipment: 'Lighter Dumbbells (Move bench aside)',
+        restLabel: 'No rest 2A → 2B • 30s rest after each round',
+        exercises: [
+          {
+            id: 'ex_2a',
+            code: '2A',
+            name: 'Triple-Angle Curl Combo',
+            prescription: '3 sets × 10 Hammer + 10 Lateral + 10 Standard',
+            cues:
+              'Perform 10 hammer curls (palms in), 10 lateral curls (angled 45° out), and 10 standard bicep curls (palms up) back-to-back. Keep your elbows pinned tightly to your sides with zero swinging.',
+          },
+          {
+            id: 'ex_2b',
+            code: '2B',
+            name: 'Alternating Front Raise with Wrist Twist',
+            prescription: '3 sets × 10 reps / side',
+            cues:
+              'Raise one straight arm to shoulder height and twist your wrist at the top like turning a steering wheel. Alternate sides under control and keep your neck and traps relaxed.',
+          },
+        ],
+        rounds: [1, 2, 3].map((roundNum) => ({
+          roundNum,
+          items: [
+            {
+              id: `b2_r${roundNum}_a`,
+              code: '2A',
+              name: 'Triple-Angle Curl Combo',
+              reps: '10 Hammer + 10 Lateral + 10 Standard',
+              triggersRest: false,
+            },
+            {
+              id: `b2_r${roundNum}_b`,
+              code: '2B',
+              name: 'Alternating Front Raise + Twist',
+              reps: '10 reps per side',
+              triggersRest: true,
+            },
+          ],
+        })),
+      },
+      {
+        id: 'block_3',
+        type: 'superset',
+        badge: 'Block 3 • Superset 2',
+        title: 'Triceps & Shoulders',
+        equipment: 'Same / Moderate Dumbbells',
+        restLabel: 'No rest 3A → 3B • 30s rest after each round',
+        exercises: [
+          {
+            id: 'ex_3a',
+            code: '3A',
+            name: 'Bent-Over Tricep Kickback',
+            prescription: '3 sets × 10 reps',
+            cues:
+              'Hinge forward at the hips with a flat back and braced core. Lock your upper arms parallel to your torso, extend your forearms straight back, and pause briefly at the top to squeeze your triceps.',
+          },
+          {
+            id: 'ex_3b',
+            code: '3B',
+            name: 'Upright Row to Lateral Raise',
+            prescription: '3 sets × 10 each (20 total)',
+            cues:
+              'Alternate between an upright row and a lateral raise for 10 reps of each. Lead with your elbows in both moves, use muscle rather than momentum, and avoid shrugging your traps.',
+          },
+        ],
+        rounds: [1, 2, 3].map((roundNum) => ({
+          roundNum,
+          items: [
+            {
+              id: `b3_r${roundNum}_a`,
+              code: '3A',
+              name: 'Bent-Over Tricep Kickback',
+              reps: '10 reps (pause & squeeze)',
+              triggersRest: false,
+            },
+            {
+              id: `b3_r${roundNum}_b`,
+              code: '3B',
+              name: 'Upright Row to Lateral Raise',
+              reps: '10 each (20 total)',
+              triggersRest: true,
+            },
+          ],
+        })),
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    let state = {
+      checked: {},     // { setId: true }
+      weights: {},     // { exerciseId: '30' }
+      muted: false,
+      autoRest: true,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            checked: parsed.checked || {},
+            weights: parsed.weights || {},
+            muted: Boolean(parsed.muted),
+            autoRest: parsed.autoRest !== undefined ? Boolean(parsed.autoRest) : true,
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load saved workout state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save workout state:', err);
+      }
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API CHIME
+    // =========================================================================
+    let audioCtx = null;
+
+    function playChime() {
+      if (state.muted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        // Play a gentle two-tone ascending chime (A5 -> C#6)
+        const notes = [880, 1108.73];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.48);
+        });
+      } catch (err) {
+        console.warn('Audio chime failed:', err);
+      }
+    }
+
+    // =========================================================================
+    // 4. REST TIMER LOGIC
+    // =========================================================================
+    const DEFAULT_REST_SECONDS = 30;
+    let timerRemaining = DEFAULT_REST_SECONDS;
+    let timerTotal = DEFAULT_REST_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let toastTimeout = null;
+
+    const timerDisplayEl = document.getElementById('timerDisplay');
+    const timerProgressBarEl = document.getElementById('timerProgressBar');
+    const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+    const timerAddBtn = document.getElementById('timerAddBtn');
+    const muteToggleBtn = document.getElementById('muteToggleBtn');
+    const autoRestToggleBtn = document.getElementById('autoRestToggleBtn');
+    const restPromptToast = document.getElementById('restPromptToast');
+    const toastStartRestBtn = document.getElementById('toastStartRestBtn');
+    const toastDismissBtn = document.getElementById('toastDismissBtn');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplayEl.textContent = formatTime(timerRemaining);
+      const pct = timerTotal > 0 ? (timerRemaining / timerTotal) * 100 : 0;
+      timerProgressBarEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+
+      if (timerRemaining === 0) {
+        timerDisplayEl.classList.add('text-emerald-400');
+        timerDisplayEl.classList.remove('text-white');
+      } else {
+        timerDisplayEl.classList.remove('text-emerald-400');
+        timerDisplayEl.classList.add('text-white');
+      }
+
+      if (isTimerRunning) {
+        timerStartPauseBtn.textContent = 'Pause';
+        timerStartPauseBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+        timerStartPauseBtn.classList.add('bg-amber-400', 'hover:bg-amber-300', 'text-slate-950');
+      } else {
+        timerStartPauseBtn.textContent = timerRemaining === 0 ? 'Restart' : 'Start';
+        timerStartPauseBtn.classList.remove('bg-amber-400', 'hover:bg-amber-300');
+        timerStartPauseBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+      }
+    }
+
+    function startTimer(resetToDefault = false) {
+      hideRestToast();
+      if (resetToDefault || timerRemaining === 0) {
+        timerRemaining = DEFAULT_REST_SECONDS;
+        timerTotal = DEFAULT_REST_SECONDS;
+      }
+      if (isTimerRunning) return;
+      isTimerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          updateTimerUI();
+          if (timerRemaining === 0) {
+            pauseTimer();
+            playChime();
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemaining = DEFAULT_REST_SECONDS;
+      timerTotal = DEFAULT_REST_SECONDS;
+      updateTimerUI();
+    }
+
+    function addFifteenSeconds() {
+      timerRemaining += 15;
+      if (timerRemaining > timerTotal) {
+        timerTotal = timerRemaining;
+      }
+      updateTimerUI();
+    }
+
+    function showRestToast() {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      restPromptToast.classList.remove('hidden');
+      toastTimeout = setTimeout(() => {
+        hideRestToast();
+      }, 6000);
+    }
+
+    function hideRestToast() {
+      restPromptToast.classList.add('hidden');
+      if (toastTimeout) {
+        clearTimeout(toastTimeout);
+        toastTimeout = null;
+      }
+    }
+
+    function updateMuteAndAutoUI() {
+      muteToggleBtn.innerHTML = state.muted
+        ? `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>`
+        : `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+
+      if (state.autoRest) {
+        autoRestToggleBtn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        autoRestToggleBtn.textContent = 'Auto: ON';
+      } else {
+        autoRestToggleBtn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 bg-slate-800 text-slate-400 border-slate-700/70';
+        autoRestToggleBtn.textContent = 'Auto: OFF';
+      }
+    }
+
+    timerStartPauseBtn.addEventListener('click', () => {
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        startTimer(false);
+      }
+    });
+    timerResetBtn.addEventListener('click', resetTimer);
+    timerAddBtn.addEventListener('click', addFifteenSeconds);
+
+    muteToggleBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      saveState();
+      updateMuteAndAutoUI();
+    });
+
+    autoRestToggleBtn.addEventListener('click', () => {
+      state.autoRest = !state.autoRest;
+      saveState();
+      updateMuteAndAutoUI();
+    });
+
+    toastStartRestBtn.addEventListener('click', () => {
+      startTimer(true);
+    });
+    toastDismissBtn.addEventListener('click', hideRestToast);
+
+    // =========================================================================
+    // 5. RENDERING WORKOUT UI
+    // =========================================================================
+    const workoutBlocksEl = document.getElementById('workoutBlocks');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const completeBannerEl = document.getElementById('completeBanner');
+
+    function createExerciseInfoCard(ex) {
+      const savedWeight = state.weights[ex.id] || '';
+      return `
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-slate-800 text-emerald-400 font-extrabold text-xs">
+                  ${ex.code}
+                </span>
+                <h3 class="text-sm font-bold text-white leading-snug">${ex.name}</h3>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 font-medium">${ex.prescription}</p>
+            </div>
+
+            <!-- Weight Input (lbs) -->
+            <div class="shrink-0 flex items-center bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1.5 focus-within:border-emerald-500/70 transition">
+              <input
+                type="number"
+                inputmode="decimal"
+                placeholder="—"
+                value="${savedWeight}"
+                data-weight-id="${ex.id}"
+                aria-label="Weight in pounds for ${ex.name}"
+                class="weight-input w-11 bg-transparent text-right text-sm font-bold text-white placeholder-slate-600 focus:outline-none tabular-nums"
+              />
+              <span class="text-[11px] font-semibold text-slate-400 ml-1">lbs</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Form Cues & Diagram Drawer -->
+          <div>
+            <button
+              type="button"
+              class="cue-toggle w-full flex items-center justify-between text-xs font-semibold text-slate-400 hover:text-slate-200 py-1 transition"
+              aria-expanded="false"
+            >
+              <span class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Form Cues &amp; Diagram
+              </span>
+              <svg class="cue-chevron w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="cue-content max-h-0 opacity-0">
+              <div class="mt-2 space-y-2.5">
+                <!-- Inline Dark-Mode SVG Form Diagram -->
+                <div class="rounded-xl bg-slate-950 border border-slate-800/90 p-2.5 shadow-inner">
+                  ${EXERCISE_DIAGRAMS[ex.id] || ''}
+                </div>
+                <!-- Form Cues Text -->
+                <p class="text-xs leading-relaxed text-slate-300 bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+                  ${ex.cues}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createCheckableRow({ id, badge, title, subtitle, triggersRest }) {
+      const isChecked = Boolean(state.checked[id]);
+      return `
+        <button
+          type="button"
+          data-set-id="${id}"
+          data-triggers-rest="${triggersRest}"
+          class="set-row w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all active:scale-[0.98] ${
+            isChecked
+              ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-100'
+              : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/70 text-slate-100'
+          }"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Custom Large Checkbox -->
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${
+              isChecked
+                ? 'bg-emerald-500 border-emerald-500 text-slate-950'
+                : 'bg-slate-900 border-slate-600 text-transparent'
+            }">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                ${badge ? `<span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-900/90 ${isChecked ? 'text-emerald-400' : 'text-slate-300'}">${badge}</span>` : ''}
+                <span class="font-bold text-sm truncate ${isChecked ? 'line-through text-emerald-200/80' : 'text-white'}">${title}</span>
+              </div>
+              <p class="text-xs ${isChecked ? 'text-emerald-300/70' : 'text-slate-400'} mt-0.5">${subtitle}</p>
+            </div>
+          </div>
+
+          ${triggersRest ? `
+            <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg ${
+              isChecked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-900/80 text-slate-400'
+            }">
+              30s Rest
+            </span>
+          ` : ''}
+        </button>
+      `;
+    }
+
+    function renderWorkout() {
+      workoutBlocksEl.innerHTML = WORKOUT_BLOCKS.map((block) => {
+        if (block.type === 'standalone') {
+          const ex = block.exercise;
+          return `
+            <section class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4 space-y-4 shadow-lg">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold tracking-wider uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+                  ${block.badge}
+                </span>
+                <h2 class="text-base font-extrabold text-white mt-2">${block.title}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">${block.equipment} • ${block.restLabel}</p>
+              </div>
+
+              ${createExerciseInfoCard(ex)}
+
+              <div class="space-y-2.5">
+                ${ex.sets.map((s) =>
+                  createCheckableRow({
+                    id: s.id,
+                    badge: null,
+                    title: s.label,
+                    subtitle: s.sublabel,
+                    triggersRest: s.triggersRest,
+                  })
+                ).join('')}
+              </div>
+            </section>
+          `;
+        } else {
+          // Superset Block
+          return `
+            <section class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4 space-y-4 shadow-lg">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold tracking-wider uppercase text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-lg">
+                  ${block.badge}
+                </span>
+                <h2 class="text-base font-extrabold text-white mt-2">${block.title}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">${block.equipment}</p>
+                <p class="text-xs text-teal-300/80 font-medium mt-0.5">${block.restLabel}</p>
+              </div>
+
+              <!-- Exercise Info, Weights & Form Cues -->
+              <div class="space-y-2.5">
+                ${block.exercises.map((ex) => createExerciseInfoCard(ex)).join('')}
+              </div>
+
+              <!-- Rounds 1–3 Checklists -->
+              <div class="space-y-3 pt-1">
+                ${block.rounds.map((round) => `
+                  <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Round ${round.roundNum}</span>
+                      <span class="text-[11px] text-slate-500 font-medium">Back-to-back</span>
+                    </div>
+                    <div class="space-y-2">
+                      ${round.items.map((item) =>
+                        createCheckableRow({
+                          id: item.id,
+                          badge: item.code,
+                          title: item.name,
+                          subtitle: item.reps,
+                          triggersRest: item.triggersRest,
+                        })
+                      ).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        }
+      }).join('');
+
+      attachWorkoutListeners();
+      updateProgress();
+    }
+
+    function attachWorkoutListeners() {
+      // Set Checkboxes
+      document.querySelectorAll('.set-row').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const setId = btn.dataset.setId;
+          const triggersRest = btn.dataset.triggersRest === 'true';
+          const willBeChecked = !state.checked[setId];
+
+          if (willBeChecked) {
+            state.checked[setId] = true;
+          } else {
+            delete state.checked[setId];
+          }
+          saveState();
+          renderWorkout();
+
+          // Handle rest timer trigger when checking off final set of a round/block
+          const completedCount = Object.keys(state.checked).length;
+          if (willBeChecked && triggersRest && completedCount < TOTAL_SETS) {
+            if (state.autoRest) {
+              startTimer(true);
+            } else {
+              showRestToast();
+            }
+          }
+        });
+      });
+
+      // Weight Inputs
+      document.querySelectorAll('.weight-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const exId = e.target.dataset.weightId;
+          state.weights[exId] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Form Cues Accordions
+      document.querySelectorAll('.cue-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const chevron = btn.querySelector('.cue-chevron');
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            btn.setAttribute('aria-expanded', 'false');
+            content.style.maxHeight = '0px';
+            content.classList.remove('opacity-100');
+            content.classList.add('opacity-0');
+            chevron.classList.remove('rotate-180');
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            content.style.maxHeight = content.scrollHeight + 'px';
+            content.classList.remove('opacity-0');
+            content.classList.add('opacity-100');
+            chevron.classList.add('rotate-180');
+          }
+        });
+      });
+    }
+
+    function updateProgress() {
+      const completed = Object.keys(state.checked).length;
+      const pct = Math.round((completed / TOTAL_SETS) * 100);
+      progressTextEl.textContent = `${completed} / ${TOTAL_SETS} sets (${pct}%)`;
+      progressBarEl.style.width = `${pct}%`;
+
+      if (completed === TOTAL_SETS) {
+        completeBannerEl.classList.remove('hidden');
+        hideRestToast();
+      } else {
+        completeBannerEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. RESET MODAL LOGIC
+    // =========================================================================
+    const resetModal = document.getElementById('resetModal');
+    const openResetModalBtn = document.getElementById('openResetModalBtn');
+    const bannerResetBtn = document.getElementById('bannerResetBtn');
+    const confirmResetSetsBtn = document.getElementById('confirmResetSetsBtn');
+    const confirmResetAllBtn = document.getElementById('confirmResetAllBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+
+    function openResetModal() {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    }
+
+    openResetModalBtn.addEventListener('click', openResetModal);
+    bannerResetBtn.addEventListener('click', openResetModal);
+    cancelResetBtn.addEventListener('click', closeResetModal);
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) closeResetModal();
+    });
+
+    confirmResetSetsBtn.addEventListener('click', () => {
+      state.checked = {};
+      saveState();
+      resetTimer();
+      hideRestToast();
+      renderWorkout();
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    confirmResetAllBtn.addEventListener('click', () => {
+      state.checked = {};
+      state.weights = {};
+      saveState();
+      resetTimer();
+      hideRestToast();
+      renderWorkout();
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    loadState();
+    updateMuteAndAutoUI();
+    updateTimerUI();
+    renderWorkout();
+  </script>
+</body>
+</html>

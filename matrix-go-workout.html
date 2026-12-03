@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Matrix GO Series — 56+ Strength Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth accordion transition for joint-friendly form cues */
+    .cue-content {
+      transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+    /* Remove number input spinners for cleaner mobile entry */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-44 selection:bg-emerald-500/30">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">
+            Matrix GO Series (56+)
+          </h1>
+          <p class="text-xs text-slate-400 font-medium">Joint-Friendly Full-Body Strength • 2–3s Controlled Tempo</p>
+        </div>
+        <button
+          id="openResetModalBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-700/80 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5"
+          aria-label="Reset workout"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+
+      <!-- Mode Selector: Full Circuit vs Express -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 mb-3">
+        <button
+          id="modeFullBtn"
+          type="button"
+          class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition"
+        >
+          Full Circuit (10)
+        </button>
+        <button
+          id="modeExpressBtn"
+          type="button"
+          class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition"
+        >
+          Express Essentials (6)
+        </button>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+        <span class="text-slate-400">Session Progress</span>
+        <span id="progressText" class="text-emerald-400 tabular-nums">0 / 26 sets (0%)</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+        <div
+          id="progressBar"
+          class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300 ease-out"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workout Container -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Quick 56+ Warm-Up & Pacing Card -->
+    <section class="rounded-2xl bg-slate-900/80 border border-slate-800/90 p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">56+ Training Guidelines</span>
+        <span class="text-[11px] font-semibold text-slate-400">2–3× / week</span>
+      </div>
+      <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">•</span>
+          <span><strong class="text-white">Warm up first:</strong> 5 minutes of light walking or cycling before Machine 1.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">•</span>
+          <span><strong class="text-white">Smooth tempo:</strong> Exhale as you push/pull (2 sec), pause briefly, and lower slowly (3 sec). Never lock out joints hard.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">•</span>
+          <span><strong class="text-white">Weight selection:</strong> Pick a weight where the last 2 reps feel challenging with clean form (RPE 7–8), never sharp joint pain.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">•</span>
+          <span><strong class="text-white">Double progression:</strong> Build reps from the bottom to the top of your range (e.g., 10 → 12) on all sets, then tap <strong class="text-emerald-300">+2.5</strong> or <strong class="text-emerald-300">+5 lbs</strong> next session.</span>
+        </li>
+      </ul>
+      <!-- Placard Color Key matching Matrix GO Series -->
+      <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-800/80 text-[11px] font-semibold">
+        <span class="text-slate-400">Placard Key:</span>
+        <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">Blue = Lower</span>
+        <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">Yellow = Upper</span>
+        <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Green = Core</span>
+      </div>
+    </section>
+
+    <!-- Workout Complete Banner (Hidden until all active sets are checked) -->
+    <section
+      id="completeBanner"
+      class="hidden rounded-2xl bg-gradient-to-br from-emerald-950/90 to-slate-900 border border-emerald-500/40 p-5 shadow-lg shadow-emerald-950/50"
+    >
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 text-emerald-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h2 class="text-lg font-extrabold text-white">Workout Complete!</h2>
+          <p class="text-sm text-emerald-200/80 mt-0.5">
+            Fantastic session. Your weights and seat settings are saved for next time—take 3–5 minutes to stretch and hydrate.
+          </p>
+          <button
+            id="bannerResetBtn"
+            type="button"
+            class="mt-3.5 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition"
+          >
+            Reset for Next Workout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Machine Cards Rendered Here -->
+    <div id="workoutList" class="space-y-4"></div>
+
+  </main>
+
+  <!-- One-Tap Rest Prompt Toast (Shown if Auto-Rest is OFF) -->
+  <div
+    id="restPromptToast"
+    class="fixed bottom-28 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-2rem)] max-w-sm"
+  >
+    <div class="bg-slate-800/95 backdrop-blur-md border border-emerald-500/40 rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3">
+      <span class="text-xs font-semibold text-slate-200">Set logged! Start recovery?</span>
+      <div class="flex items-center gap-2">
+        <button
+          id="toastStartRestBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs transition"
+        >
+          Start 60s Rest
+        </button>
+        <button
+          id="toastDismissBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white"
+          aria-label="Dismiss"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Rest Timer Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 shadow-2xl">
+    <!-- Timer Visual Countdown Bar -->
+    <div class="w-full h-1 bg-slate-800">
+      <div
+        id="timerProgressBar"
+        class="h-full bg-emerald-400 transition-all duration-200"
+        style="width: 100%"
+      ></div>
+    </div>
+
+    <div class="max-w-lg mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Timer Display + Auto-rest & Mute Controls -->
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Rest Timer</span>
+            <span id="timerDisplay" class="text-2xl font-extrabold tabular-nums text-white leading-none mt-0.5">
+              1:00
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Mute Toggle -->
+            <button
+              id="muteToggleBtn"
+              type="button"
+              class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 border border-slate-700/70 transition"
+              title="Toggle timer chime"
+              aria-label="Toggle timer chime"
+            ></button>
+
+            <!-- Auto-Rest Toggle -->
+            <button
+              id="autoRestToggleBtn"
+              type="button"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95"
+              title="Automatically start 60s rest when checking off a set"
+            >
+              Auto: ON
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Action Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="timerAddBtn"
+            type="button"
+            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-bold text-xs border border-slate-700/80 transition"
+          >
+            +15s
+          </button>
+          <button
+            id="timerResetBtn"
+            type="button"
+            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-semibold text-xs border border-slate-700/80 transition"
+          >
+            Reset
+          </button>
+          <button
+            id="timerStartPauseBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-xs min-w-[74px] transition shadow-md shadow-emerald-500/20"
+          >
+            Start
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-2xl space-y-4">
+      <div>
+        <h3 class="text-lg font-extrabold text-white">Reset Session?</h3>
+        <p class="text-sm text-slate-400 mt-1">
+          Clear your checkmarks for a new workout. Most people keep their saved weights and seat numbers.
+        </p>
+      </div>
+      <div class="space-y-2.5">
+        <button
+          id="confirmResetSetsBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-sm transition"
+        >
+          Clear Checkmarks (Keep Weights &amp; Seats)
+        </button>
+        <button
+          id="confirmResetAllBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-400 border border-rose-500/30 font-bold text-sm transition"
+        >
+          Clear Everything (Reset All Data)
+        </button>
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-semibold text-sm transition"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MATRIX GO SERIES SINGLE-STATION WORKOUT MODEL (TAILORED FOR 56+)
+    //    Ordered for optimal blood flow, push/pull shoulder balance, and
+    //    joint longevity. Placard colors match actual Matrix GO machines.
+    // =========================================================================
+    const STORAGE_KEY = 'matrix_go_56plus_workout_v1';
+    const DEFAULT_REST_SECONDS = 60;
+
+    const MACHINES = [
+      {
+        id: 'go_s70',
+        model: 'GO-S70',
+        name: 'Leg Press',
+        category: 'Lower Body',
+        color: 'blue',
+        essential: true,
+        setsCount: 3,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 5,
+        focus: 'Quads, Glutes & Hip Stability',
+        tips: [
+          'Place feet shoulder-width apart in the middle of the platform; keep knees tracking in line with your middle toes.',
+          'Press smoothly through your whole foot and stop just short of locking your knees at the top.',
+          'Keep your lower back and hips pressed firmly into the seat pad throughout the entire range of motion.'
+        ]
+      },
+      {
+        id: 'go_s13',
+        model: 'GO-S13',
+        name: 'Chest Press',
+        category: 'Upper Body • Push',
+        color: 'yellow',
+        essential: true,
+        setsCount: 3,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Chest, Front Shoulders & Triceps',
+        tips: [
+          'Keep shoulder blades gently pulled down and back against the pad—avoid shrugging toward your ears.',
+          'Set the handles so they align with mid-chest; don’t let elbows drift too far behind your torso if shoulders feel tight.',
+          'Exhale on the press and take a controlled 3 seconds returning the weight stack without letting plates slam.'
+        ]
+      },
+      {
+        id: 'go_s34',
+        model: 'GO-S34',
+        name: 'Seated Row',
+        category: 'Upper Body • Pull',
+        color: 'yellow',
+        essential: true,
+        setsCount: 3,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Mid-Back & Posture Support',
+        tips: [
+          'Keep your chest lightly against the pad and sit tall—this is one of the best machines for counteracting rounded posture.',
+          'Lead with your elbows and squeeze your shoulder blades together for 1 full second at the back of each rep.',
+          'Keep your neck relaxed and chin tucked slightly rather than craning forward.'
+        ]
+      },
+      {
+        id: 'go_s72',
+        model: 'GO-S72',
+        name: 'Seated Leg Curl',
+        category: 'Lower Body',
+        color: 'blue',
+        essential: false,
+        setsCount: 2,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 5,
+        focus: 'Hamstrings & Knee Support',
+        tips: [
+          'Line up the machine’s pivot point with the side of your knee and secure the thigh pad comfortably above the kneecap.',
+          'Curl smoothly beneath the seat, pause briefly, and resist the weight slowly on the way back up.',
+          'Strong hamstrings help cushion and stabilize the knee joint during stairs and walking.'
+        ]
+      },
+      {
+        id: 'go_s71',
+        model: 'GO-S71',
+        name: 'Leg Extension',
+        category: 'Lower Body',
+        color: 'blue',
+        essential: false,
+        setsCount: 2,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 5,
+        focus: 'Quadriceps & Standing Strength',
+        tips: [
+          'Position the shin pad just above your ankles and align your knees with the machine pivot.',
+          'Use a moderate weight and smooth tempo—avoid kicking the weight up with momentum.',
+          'If you feel any discomfort behind the kneecap, shorten the bottom start angle using the adjustment pin.'
+        ]
+      },
+      {
+        id: 'go_s33',
+        model: 'GO-S33',
+        name: 'Lat Pulldown',
+        category: 'Upper Body • Pull',
+        color: 'yellow',
+        essential: true,
+        setsCount: 3,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Upper Back & Shoulder Mobility',
+        tips: [
+          'Lean back only slightly (about 10–15°) with a tall chest—avoid swinging your torso to move the stack.',
+          'Pull your elbows down toward your ribs until hands reach upper-chest level.',
+          'Let your arms extend smoothly upward on the return without letting your shoulders yank up into your ears.'
+        ]
+      },
+      {
+        id: 'go_s23',
+        model: 'GO-S23',
+        name: 'Shoulder Press',
+        category: 'Upper Body • Push',
+        color: 'yellow',
+        essential: true,
+        setsCount: 3,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Deltoids & Overhead Function',
+        tips: [
+          'Use the neutral (palms facing each other) grip if available—it is noticeably friendlier on older rotator cuffs.',
+          'Keep your ribs down and back pressed against the pad so your lower back doesn’t arch.',
+          'Press smoothly overhead without banging the elbows into full lockout.'
+        ]
+      },
+      {
+        id: 'go_s40',
+        model: 'GO-S40',
+        name: 'Biceps Curl',
+        category: 'Upper Body • Arms',
+        color: 'yellow',
+        essential: false,
+        setsCount: 2,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Biceps & Grip Strength',
+        tips: [
+          'Rest the backs of your upper arms comfortably on the angled pad with elbows lined up with the pivot.',
+          'Keep wrists straight and neutral rather than curling them inward.',
+          'Lower slowly until arms are nearly straight—avoid dropping into a hard hyperextension at the bottom.'
+        ]
+      },
+      {
+        id: 'go_s42',
+        model: 'GO-S42',
+        name: 'Seated Triceps Press',
+        category: 'Upper Body • Arms',
+        color: 'yellow',
+        essential: false,
+        setsCount: 2,
+        reps: '10–12 reps',
+        minReps: 10,
+        maxReps: 12,
+        recommendedBump: 2.5,
+        focus: 'Triceps & Pushing Support',
+        tips: [
+          'Keep your elbows tucked close to your sides and shoulders relaxed down away from your ears.',
+          'Press down smoothly until your arms are straight, pause for a beat, then control the handles back up.',
+          'Keep your back firmly against the seat so your triceps do the work instead of your body weight.'
+        ]
+      },
+      {
+        id: 'go_s53',
+        model: 'GO-S53',
+        name: 'Abdominal',
+        category: 'Core Stability',
+        color: 'green',
+        essential: true,
+        setsCount: 3,
+        reps: '12–15 reps',
+        minReps: 12,
+        maxReps: 15,
+        recommendedBump: 2.5,
+        focus: 'Core Strength & Spine Support',
+        tips: [
+          'Hold the oversized grips lightly—focus on curling your ribcage down toward your pelvis rather than pulling with your arms.',
+          'Exhale steadily as you crunch forward and inhale as you return slowly to the contoured back pad.',
+          'Choose a lighter weight that lets you feel your abs working without straining your neck or hip flexors.'
+        ]
+      }
+    ];
+
+    const COLOR_STYLES = {
+      blue: {
+        badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        model: 'bg-sky-500/20 text-sky-300',
+      },
+      yellow: {
+        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        model: 'bg-amber-500/20 text-amber-300',
+      },
+      green: {
+        badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        model: 'bg-emerald-500/20 text-emerald-300',
+      },
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    let state = {
+      mode: 'full',    // 'full' (10 machines) | 'express' (6 essentials)
+      checked: {},     // { `${machineId}_s${setNum}`: true }
+      weights: {},     // { machineId: '70' }
+      seats: {},       // { machineId: '4' }
+      reps: {},        // { `${machineId}_s${setNum}`: 10 }
+      muted: false,
+      autoRest: true,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            mode: parsed.mode === 'express' ? 'express' : 'full',
+            checked: parsed.checked || {},
+            weights: parsed.weights || {},
+            seats: parsed.seats || {},
+            reps: parsed.reps || {},
+            muted: Boolean(parsed.muted),
+            autoRest: parsed.autoRest !== undefined ? Boolean(parsed.autoRest) : true,
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load saved workout state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save workout state:', err);
+      }
+    }
+
+    function getActiveMachines() {
+      return state.mode === 'express'
+        ? MACHINES.filter((m) => m.essential)
+        : MACHINES;
+    }
+
+    function getActiveSetIds() {
+      const ids = [];
+      getActiveMachines().forEach((m) => {
+        for (let i = 1; i <= m.setsCount; i++) {
+          ids.push(`${m.id}_s${i}`);
+        }
+      });
+      return ids;
+    }
+
+    // Safely bump machine weight by +2.5 / +5 / -2.5 lbs (avoiding float artifacts)
+    function adjustMachineWeight(machineId, delta, resetRepsToMin = false) {
+      const current = parseFloat(state.weights[machineId]);
+      const base = Number.isFinite(current) ? current : 0;
+      const next = Math.max(0, Math.round((base + delta) * 10) / 10);
+      state.weights[machineId] = String(next);
+
+      if (resetRepsToMin) {
+        const machine = MACHINES.find((m) => m.id === machineId);
+        if (machine) {
+          for (let s = 1; s <= machine.setsCount; s++) {
+            state.reps[`${machine.id}_s${s}`] = machine.minReps;
+          }
+        }
+      }
+
+      saveState();
+      renderWorkout();
+    }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const notes = [880, 1108.73]; // Gentle two-tone chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.48);
+        });
+      } catch (err) {
+        console.warn('Audio chime failed:', err);
+      }
+    }
+
+    // =========================================================================
+    // 4. REST TIMER LOGIC (60s Default for Controlled Recovery)
+    // =========================================================================
+    let timerRemaining = DEFAULT_REST_SECONDS;
+    let timerTotal = DEFAULT_REST_SECONDS;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let toastTimeout = null;
+
+    const timerDisplayEl = document.getElementById('timerDisplay');
+    const timerProgressBarEl = document.getElementById('timerProgressBar');
+    const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+    const timerAddBtn = document.getElementById('timerAddBtn');
+    const muteToggleBtn = document.getElementById('muteToggleBtn');
+    const autoRestToggleBtn = document.getElementById('autoRestToggleBtn');
+    const restPromptToast = document.getElementById('restPromptToast');
+    const toastStartRestBtn = document.getElementById('toastStartRestBtn');
+    const toastDismissBtn = document.getElementById('toastDismissBtn');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplayEl.textContent = formatTime(timerRemaining);
+      const pct = timerTotal > 0 ? (timerRemaining / timerTotal) * 100 : 0;
+      timerProgressBarEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+
+      if (timerRemaining === 0) {
+        timerDisplayEl.classList.add('text-emerald-400');
+        timerDisplayEl.classList.remove('text-white');
+      } else {
+        timerDisplayEl.classList.remove('text-emerald-400');
+        timerDisplayEl.classList.add('text-white');
+      }
+
+      if (isTimerRunning) {
+        timerStartPauseBtn.textContent = 'Pause';
+        timerStartPauseBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+        timerStartPauseBtn.classList.add('bg-amber-400', 'hover:bg-amber-300', 'text-slate-950');
+      } else {
+        timerStartPauseBtn.textContent = timerRemaining === 0 ? 'Restart' : 'Start';
+        timerStartPauseBtn.classList.remove('bg-amber-400', 'hover:bg-amber-300');
+        timerStartPauseBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-400', 'text-slate-950');
+      }
+    }
+
+    function startTimer(resetToDefault = false) {
+      hideRestToast();
+      if (resetToDefault || timerRemaining === 0) {
+        timerRemaining = DEFAULT_REST_SECONDS;
+        timerTotal = DEFAULT_REST_SECONDS;
+      }
+      if (isTimerRunning) return;
+      isTimerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          updateTimerUI();
+          if (timerRemaining === 0) {
+            pauseTimer();
+            playChime();
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemaining = DEFAULT_REST_SECONDS;
+      timerTotal = DEFAULT_REST_SECONDS;
+      updateTimerUI();
+    }
+
+    function addFifteenSeconds() {
+      timerRemaining += 15;
+      if (timerRemaining > timerTotal) {
+        timerTotal = timerRemaining;
+      }
+      updateTimerUI();
+    }
+
+    function showRestToast() {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      restPromptToast.classList.remove('hidden');
+      toastTimeout = setTimeout(() => {
+        hideRestToast();
+      }, 6000);
+    }
+
+    function hideRestToast() {
+      restPromptToast.classList.add('hidden');
+      if (toastTimeout) {
+        clearTimeout(toastTimeout);
+        toastTimeout = null;
+      }
+    }
+
+    function updateMuteAndAutoUI() {
+      muteToggleBtn.innerHTML = state.muted
+        ? `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>`
+        : `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+
+      if (state.autoRest) {
+        autoRestToggleBtn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        autoRestToggleBtn.textContent = 'Auto: ON';
+      } else {
+        autoRestToggleBtn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold border transition active:scale-95 bg-slate-800 text-slate-400 border-slate-700/70';
+        autoRestToggleBtn.textContent = 'Auto: OFF';
+      }
+    }
+
+    timerStartPauseBtn.addEventListener('click', () => {
+      if (isTimerRunning) pauseTimer();
+      else startTimer(false);
+    });
+    timerResetBtn.addEventListener('click', resetTimer);
+    timerAddBtn.addEventListener('click', addFifteenSeconds);
+
+    muteToggleBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      saveState();
+      updateMuteAndAutoUI();
+    });
+
+    autoRestToggleBtn.addEventListener('click', () => {
+      state.autoRest = !state.autoRest;
+      saveState();
+      updateMuteAndAutoUI();
+    });
+
+    toastStartRestBtn.addEventListener('click', () => startTimer(true));
+    toastDismissBtn.addEventListener('click', hideRestToast);
+
+    // =========================================================================
+    // 5. RENDER WORKOUT UI & MODE TOGGLE
+    // =========================================================================
+    const workoutListEl = document.getElementById('workoutList');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const completeBannerEl = document.getElementById('completeBanner');
+    const modeFullBtn = document.getElementById('modeFullBtn');
+    const modeExpressBtn = document.getElementById('modeExpressBtn');
+
+    function updateModeButtonsUI() {
+      if (state.mode === 'full') {
+        modeFullBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow-sm';
+        modeExpressBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200';
+      } else {
+        modeExpressBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow-sm';
+        modeFullBtn.className = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200';
+      }
+    }
+
+    modeFullBtn.addEventListener('click', () => {
+        // Check if all sets for this machine are complete & if Double Progression target is reached
+        let completedOnMachine = 0;
+        let allAtMaxReps = true;
+        for (let s = 1; s <= m.setsCount; s++) {
+          const sId = `${m.id}_s${s}`;
+          if (state.checked[sId]) completedOnMachine++;
+          const loggedReps = state.reps[sId] !== undefined ? state.reps[sId] : m.minReps;
+          if (loggedReps < m.maxReps) allAtMaxReps = false;
+        }
+        const isMachineDone = completedOnMachine === m.setsCount;
+        const readyToLevelUp = isMachineDone && allAtMaxReps;
+
+        const setButtonsHTML = Array.from({ length: m.setsCount }, (_, i) => {
+          const setNum = i + 1;
+          const setId = `${m.id}_s${setNum}`;
+          const isChecked = Boolean(state.checked[setId]);
+          const currentReps = state.reps[setId] !== undefined ? state.reps[setId] : m.minReps;
+          const hitTopRange = currentReps >= m.maxReps;
+
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-set-id="${setId}"
+              class="set-row w-full text-left flex items-center justify-between gap-2 p-3 rounded-xl border transition-all cursor-pointer select-none ${
+                isChecked
+                  ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-100'
+                  : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/70 text-slate-100'
+              }"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border-2 transition ${
+                  isChecked
+                    ? 'bg-emerald-500 border-emerald-500 text-slate-950'
+                    : 'bg-slate-900 border-slate-600 text-transparent'
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="font-bold text-sm ${isChecked ? 'line-through text-emerald-200/80' : 'text-white'}">
+                    Set ${setNum}
+                  </span>
+                  <span class="block text-[11px] ${isChecked ? 'text-emerald-300/70' : 'text-slate-400'}">
+                    Target: ${m.reps}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Per-Set Rep Stepper -->
+              <div class="flex items-center gap-1 bg-slate-950/80 border border-slate-700/70 rounded-xl p-1 shrink-0">
+                <button
+                  type="button"
+                  data-rep-set="${setId}"
+                  data-rep-delta="-1"
+                  aria-label="Decrease reps for Set ${setNum}"
+                  class="rep-btn w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-90 text-slate-200 font-bold text-sm flex items-center justify-center transition"
+                >−</button>
+                <div class="w-11 text-center leading-tight">
+                  <span class="text-xs font-extrabold tabular-nums ${hitTopRange ? 'text-emerald-400' : 'text-white'}">${currentReps}</span>
+                  <span class="block text-[9px] font-semibold uppercase tracking-wider text-slate-400">reps</span>
+                </div>
+                <button
+                  type="button"
+                  data-rep-set="${setId}"
+                  data-rep-delta="1"
+                  aria-label="Increase reps for Set ${setNum}"
+                  class="rep-btn w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-90 text-slate-200 font-bold text-sm flex items-center justify-center transition"
+                >+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="rounded-2xl bg-slate-900 border ${isMachineDone ? 'border-emerald-500/40' : 'border-slate-800/90'} p-4 space-y-3.5 shadow-lg transition-colors">
+            <!-- Machine Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md ${style.model}">
+                    ${m.model}
+                  </span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${style.badge}">
+                    ${m.category}
+                  </span>
+                </div>
+                <h2 class="text-base font-extrabold text-white leading-snug">
+                  ${idx + 1}. ${m.name}
+                </h2>
+                <p class="text-xs text-slate-400 font-medium">
+                  ${m.focus} • ${m.setsCount} sets × ${m.reps}
+                </p>
+              </div>
+              ${isMachineDone ? `
+                <span class="shrink-0 text-[11px] font-extrabold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-1 rounded-lg">
+                  Done ✓
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Weight & Seat/Pad Settings Inputs -->
+            <div class="space-y-2">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 focus-within:border-emerald-500/70 transition">
+                  <span class="text-[11px] font-semibold text-slate-400">Weight</span>
+                  <div class="flex items-center">
+                    <input
+                      type="number"
+                      step="0.5"
+                      inputmode="decimal"
+                      placeholder="—"
+                      value="${savedWeight}"
+                      data-weight-id="${m.id}"
+                      aria-label="Weight in pounds for ${m.name}"
+                      class="weight-input w-12 bg-transparent text-right text-sm font-bold text-white placeholder-slate-600 focus:outline-none tabular-nums"
+                    />
+                    <span class="text-[11px] font-semibold text-slate-500 ml-1">lbs</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 focus-within:border-emerald-500/70 transition">
+                  <span class="text-[11px] font-semibold text-slate-400">Seat / Pad</span>
+                  <input
+                    type="text"
+                    maxlength="6"
+                    placeholder="e.g. 4"
+                    value="${savedSeat}"
+                    data-seat-id="${m.id}"
+                    aria-label="Seat or pad setting for ${m.name}"
+                    class="seat-input w-14 bg-transparent text-right text-sm font-bold text-white placeholder-slate-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- Quick Matrix GO Add-On Weight Buttons (-2.5 / +2.5 / +5 lbs) -->
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Add-on toggle:</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-weight-id="${m.id}"
+                    data-delta="-2.5"
+                    class="weight-bump-btn px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 active:scale-95 border border-slate-700/80 text-[11px] font-bold text-slate-300 transition tabular-nums"
+                  >−2.5</button>
+                  <button
+                    type="button"
+                    data-weight-id="${m.id}"
+                    data-delta="2.5"
+                    class="weight-bump-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition tabular-nums"
+                  >+2.5 lb</button>
+                  <button
+                    type="button"
+                    data-weight-id="${m.id}"
+                    data-delta="5"
+                    class="weight-bump-btn px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 transition tabular-nums"
+                  >+5 lb</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible 56+ Joint-Friendly Tips Drawer (No Pictures) -->
+            <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 px-3 py-2">
+              <button
+                type="button"
+                class="cue-toggle w-full flex items-center justify-between text-xs font-semibold text-slate-300 hover:text-white py-0.5 transition"
+                aria-expanded="false"
+              >
+                <span class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Form &amp; Joint Tips
+                </span>
+                <svg class="cue-chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="cue-content max-h-0 opacity-0">
+                <ul class="mt-2 pt-2 border-t border-slate-800/80 space-y-1.5 text-xs leading-relaxed text-slate-300">
+                  ${m.tips.map((tip) => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-emerald-400 font-bold">•</span>
+                      <span>${tip}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Set Checkboxes -->
+            <div class="space-y-2">
+              ${setButtonsHTML}
+            </div>
+
+            ${readyToLevelUp ? `
+              <!-- Double Progression Level-Up Cue -->
+              <div class="rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="text-xs">
+                  <p class="font-extrabold text-emerald-300">Ready to Level Up!</p>
+                  <p class="text-emerald-100/80 mt-0.5">
+                    You hit ${m.maxReps}+ reps on all sets. Bump weight for next time &amp; reset reps to ${m.minReps}:
+                  </p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-weight-id="${m.id}"
+                    data-delta="2.5"
+                    data-levelup="true"
+                    class="weight-bump-btn px-3 py-2 rounded-xl ${m.recommendedBump === 2.5 ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 text-emerald-300 border border-emerald-500/40'} font-extrabold text-xs active:scale-95 transition"
+                  >+2.5 lb</button>
+                  <button
+                    type="button"
+                    data-weight-id="${m.id}"
+                    data-delta="5"
+                    data-levelup="true"
+                    class="weight-bump-btn px-3 py-2 rounded-xl ${m.recommendedBump === 5 ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 text-emerald-300 border border-emerald-500/40'} font-extrabold text-xs active:scale-95 transition"
+                  >+5 lb</button>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        `;
+      }).join('');
+
+      attachWorkoutListeners();
+      updateProgress();
+    }
+
+    function attachWorkoutListeners() {
+      // Set Checkboxes
+      document.querySelectorAll('.set-row').forEach((row) => {
+        const toggleSet = () => {
+          const setId = row.dataset.setId;
+          const willBeChecked = !state.checked[setId];
+
+          if (willBeChecked) {
+            state.checked[setId] = true;
+          } else {
+            delete state.checked[setId];
+          }
+          saveState();
+          renderWorkout();
+
+          const activeIds = getActiveSetIds();
+          const completedCount = activeIds.filter((id) => state.checked[id]).length;
+          if (willBeChecked && completedCount < activeIds.length) {
+            if (state.autoRest) {
+              startTimer(true);
+            } else {
+              showRestToast();
+            }
+          }
+        };
+
+        row.addEventListener('click', toggleSet);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSet();
+          }
+        });
+      });
+
+      // Per-Set Rep Stepper Buttons
+      document.querySelectorAll('.rep-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const setId = btn.dataset.repSet;
+          const delta = parseInt(btn.dataset.repDelta, 10);
+          const machineId = setId.split('_s')[0];
+          const machine = MACHINES.find((m) => m.id === machineId);
+          const defaultReps = machine ? machine.minReps : 10;
+          const current = state.reps[setId] !== undefined ? state.reps[setId] : defaultReps;
+          state.reps[setId] = Math.max(1, Math.min(30, current + delta));
+          saveState();
+          renderWorkout();
+        });
+      });
+
+      // Quick +2.5 / +5 / -2.5 Weight Buttons & Level-Up Buttons
+      document.querySelectorAll('.weight-bump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const machineId = btn.dataset.weightId;
+          const delta = parseFloat(btn.dataset.delta);
+          const isLevelUp = btn.dataset.levelup === 'true';
+          adjustMachineWeight(machineId, delta, isLevelUp);
+        });
+      });
+
+      // Weight Inputs
+      document.querySelectorAll('.weight-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          state.weights[e.target.dataset.weightId] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Seat / Pad Inputs
+      document.querySelectorAll('.seat-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          state.seats[e.target.dataset.seatId] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Collapsible Form & Joint Tips Drawers
+      document.querySelectorAll('.cue-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const chevron = btn.querySelector('.cue-chevron');
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            btn.setAttribute('aria-expanded', 'false');
+            content.style.maxHeight = '0px';
+            content.classList.remove('opacity-100');
+            content.classList.add('opacity-0');
+            chevron.classList.remove('rotate-180');
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            content.style.maxHeight = content.scrollHeight + 'px';
+            content.classList.remove('opacity-0');
+            content.classList.add('opacity-100');
+            chevron.classList.add('rotate-180');
+          }
+        });
+      });
+    }
+
+    function updateProgress() {
+      const activeIds = getActiveSetIds();
+      const total = activeIds.length;
+      const completed = activeIds.filter((id) => state.checked[id]).length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      progressTextEl.textContent = `${completed} / ${total} sets (${pct}%)`;
+      progressBarEl.style.width = `${pct}%`;
+
+      if (total > 0 && completed === total) {
+        completeBannerEl.classList.remove('hidden');
+        hideRestToast();
+      } else {
+        completeBannerEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. RESET MODAL LOGIC
+    // =========================================================================
+    const resetModal = document.getElementById('resetModal');
+    const openResetModalBtn = document.getElementById('openResetModalBtn');
+    const bannerResetBtn = document.getElementById('bannerResetBtn');
+    const confirmResetSetsBtn = document.getElementById('confirmResetSetsBtn');
+    const confirmResetAllBtn = document.getElementById('confirmResetAllBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+
+    function openResetModal() {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    }
+
+    openResetModalBtn.addEventListener('click', openResetModal);
+    bannerResetBtn.addEventListener('click', openResetModal);
+    cancelResetBtn.addEventListener('click', closeResetModal);
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) closeResetModal();
+    });
+
+    confirmResetSetsBtn.addEventListener('click', () => {
+      state.checked = {};
+      saveState();
+      resetTimer();
+      hideRestToast();
+      renderWorkout();
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    confirmResetAllBtn.addEventListener('click', () => {
+      state.checked = {};
+      state.weights = {};
+      state.seats = {};
+      state.reps = {};
+      saveState();
+      resetTimer();
+      hideRestToast();
+      renderWorkout();
+      closeResetModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    loadState();
+    updateModeButtonsUI();
+    updateMuteAndAutoUI();
+    updateTimerUI();
+    renderWorkout();
+  </script>
+</body>
+</html>
